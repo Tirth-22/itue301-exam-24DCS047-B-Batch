@@ -58,7 +58,8 @@ input:focus, select:focus { border-color: #7da2f2; box-shadow: 0 0 0 3px rgba(36
 .page-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
 .page-heading h1 { margin: 0; font-size: 34px; letter-spacing: -1.2px; }
 .heading-note { color: var(--muted); font-size: 13px; }
-.booking-panel { max-width: 720px; padding: 34px; }
+.booking-layout { display: grid; grid-template-columns: minmax(0, 720px) minmax(260px, 1fr); align-items: center; gap: 34px; }
+.booking-panel { width: 100%; max-width: 720px; padding: 34px; }
 .booking-panel .form-stack { gap: 23px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .form-row label { display: grid; gap: 8px; color: #425366; font-size: 12px; font-weight: 600; }
@@ -182,6 +183,17 @@ input:focus, select:focus { border-color: #7da2f2; box-shadow: 0 0 0 3px rgba(36
 .empty-doctors code { color: var(--blue-dark); }
 .empty-doctors .button, .doctor-load-error .button { margin-left: auto; flex: 0 0 auto; }
 .booking-content { display: grid; gap: 18px; }
+.booking-side { display: grid; align-content: center; gap: 18px; padding: 8px 0; }
+.booking-image-frame { position: relative; overflow: hidden; border: 1px solid #e1e9f8; border-radius: 22px; background: #f0f5ff; box-shadow: 0 18px 40px rgba(48,76,125,.09); }
+.booking-image-frame img { display: block; width: 100%; height: auto; }
+.image-caption { position: absolute; right: 15px; bottom: 15px; left: 15px; display: flex; align-items: center; gap: 9px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.82); border-radius: 10px; background: rgba(255,255,255,.9); color: #435b80; font-size: 11px; font-weight: 700; box-shadow: 0 5px 16px rgba(34,58,98,.08); }
+.image-caption-mark { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 7px; background: #e7efff; color: var(--blue); font-size: 16px; }
+.booking-side-copy { padding: 1px 5px; }
+.booking-side-copy .eyebrow { margin-bottom: 8px; }
+.booking-side-copy h2 { margin: 0; color: #1b304d; font: 700 21px/1.25 Manrope, sans-serif; letter-spacing: -.5px; }
+.booking-side-copy > p:last-child { margin: 8px 0 0; color: #718196; font-size: 12px; line-height: 1.65; }
+.booking-side-note { display: flex; align-items: center; gap: 9px; padding-top: 14px; border-top: 1px solid #e2e9f4; color: #667a98; font-size: 11px; }
+.booking-side-note span { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: #e6eeff; color: var(--blue); font-size: 10px; font-weight: 700; }
 
 @media (max-width: 900px) {
   .home-hero { grid-template-columns: 1fr .8fr; padding: 36px; }
@@ -189,6 +201,8 @@ input:focus, select:focus { border-color: #7da2f2; box-shadow: 0 0 0 3px rgba(36
   .art-glow { right: -40px; }
   .art-window { right: 40px; }
   .home-benefits { grid-template-columns: 1fr; gap: 25px; }
+  .booking-layout { grid-template-columns: minmax(0, 1.6fr) minmax(225px, .9fr); gap: 22px; }
+  .booking-panel { padding: 24px; }
 }
 
 @media (max-width: 650px) {
@@ -206,6 +220,14 @@ input:focus, select:focus { border-color: #7da2f2; box-shadow: 0 0 0 3px rgba(36
   .benefit-card h3 { margin-top: 8px; }
   .home-cta { align-items: start; flex-direction: column; padding: 24px; }
   .home-footer { gap: 12px; align-items: start; flex-direction: column; }
+  .booking-layout { grid-template-columns: 1fr; }
+  .booking-side { grid-row: 1; grid-template-columns: minmax(130px, .8fr) 1.2fr; align-items: center; gap: 16px; }
+  .booking-image-frame { grid-row: span 2; border-radius: 15px; }
+  .booking-image-frame img { min-height: 160px; object-fit: cover; }
+  .image-caption { right: 8px; bottom: 8px; left: 8px; padding: 7px; font-size: 9px; }
+  .booking-side-copy h2 { font-size: 17px; }
+  .booking-side-note { padding-top: 8px; font-size: 9px; }
+  .booking-panel { grid-row: 2; }
   .empty-doctors, .doctor-load-error { align-items: start; flex-wrap: wrap; }
   .empty-doctors .button, .doctor-load-error .button { margin-left: 48px; }
 }
