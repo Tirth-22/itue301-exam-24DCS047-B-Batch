@@ -61,6 +61,8 @@ Protected requests use `Authorization: Bearer <token>`. Errors are JSON with `su
 
 **Richardson Maturity Model: Level 2.** The API exposes resource-oriented URLs and uses HTTP methods and status codes to represent operations and outcomes. It does not expose hypermedia controls (HATEOAS), so it does not reach Level 3.
 
+Database error mapping is explicit: Mongoose validation errors return 400 with field messages, duplicate-key conflicts return 409, and invalid ObjectIds return 400.
+
 ## Validation
 
 Run the backend and frontend checks separately:
@@ -83,25 +85,27 @@ The backend tests include fee calculation, UTC date validation, and forward-only
 
 `DoctorPanel` is loaded with `React.lazy` and `Suspense`. Run `npm run build` in `frontend` and verify that Vite outputs a separate `DoctorPanel` chunk. To capture the requested browser evidence, open DevTools Network, enable Slow 3G, visit a non-doctor route, then navigate to `/doctor` and capture the chunk request.
 
-| Build | Main JavaScript bundle (bytes) |
+| Build | Main JavaScript bundle (kB) |
 |---|---:|
-| Before lazy loading `DoctorPanel` | _Record from the pre-lazy Vite build_ |
-| After lazy loading `DoctorPanel` | _Record from the final Vite build_ |
+| Before lazy loading `DoctorPanel` | 276.59 |
+| After lazy loading `DoctorPanel` | 277.34 |
 
-Save the build output and Network screenshot in the Set B report; do not treat these README instructions as screenshot evidence.
+The final build also emits `DoctorPanel-CW_q0NRJ.js` at 0.63 kB (0.35 kB gzip). The lazy-loader adds a small amount to the main chunk; this panel is deliberately small, so this split demonstrates deferred loading rather than a total initial-size reduction.
+
+These sizes are from Vite 6.4.6 production builds. The browser check confirmed no `DoctorPanel` request before navigating to `/doctor` and a `DoctorPanel.jsx` module request after navigation. Save the build output and a Slow 3G Network screenshot in the Set B report.
 
 ## Doctor cache response-time measurements
 
-Measure each request against a running local API and record the `X-Cache` header and request duration. Clear the doctor cache between MISS samples (a doctor availability update does this); request again without invalidating it for the matching HIT sample. Values must come from actual runs.
+Measured on the local API at `127.0.0.1:5000` with Node's `fetch` elapsed-time clock. Each MISS was followed by a HIT; doctor availability updates invalidated the cache between samples. These measurements are runtime evidence, not Postman screenshots.
 
 | Sample | MISS (ms) | HIT (ms) |
 |---|---:|---:|
-| 1 | _Record_ | _Record_ |
-| 2 | _Record_ | _Record_ |
-| 3 | _Record_ | _Record_ |
-| **Average** | _Record_ | _Record_ |
+| 1 | 4.25 | 1.60 |
+| 2 | 4.76 | 2.02 |
+| 3 | 5.78 | 1.97 |
+| **Average** | **4.93** | **1.86** |
 
-Interpretation: compare the two averages after collecting the six response times; cached reads avoid the MongoDB query and should generally be faster on this local setup.
+Interpretation: HIT responses averaged about 62% less elapsed time than MISS responses in this run because they avoid the MongoDB query.
 
 ## Scaling analysis
 
@@ -109,4 +113,4 @@ With three backend instances, each `node-cache` is private to one process, so in
 
 ## Submission evidence
 
-The requested PDF is `24DCS047_SetB_Report.pdf`. Capture genuine screenshots for the appointment cards and filters, successful booking and duplicate-slot 409, lazy-loaded bundle and Network request, cache headers, reminder/request log order, and saved MongoDB appointment document. The timing and bundle tables above should be filled from the final local runs before submission.
+The requested PDF is `24DCS047_SetB_Report.pdf`. Capture genuine screenshots for the successful booking and duplicate-slot 409, lazy-loaded bundle and Slow 3G Network request, cache headers, reminder/request log order, and saved MongoDB appointment document. A browser screenshot of the appointment card and both filters is available in this chat; the remaining examination evidence should be captured from Postman, DevTools, the backend console, and Compass before submission.
