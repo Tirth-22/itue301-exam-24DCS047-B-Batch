@@ -7,9 +7,21 @@ const doctorRoutes = require('./routes/doctorRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 
 const app = express();
+const configuredOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const allowedOrigins = new Set([configuredOrigin]);
+if (configuredOrigin === 'http://localhost:5173' || configuredOrigin === 'http://127.0.0.1:5173') {
+  allowedOrigins.add('http://localhost:5173');
+  allowedOrigins.add('http://127.0.0.1:5173');
+}
+
 app.use(requestLogger);
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173'
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origin is not allowed by CORS'));
+  }
 }));
 app.use(express.json());
 app.use('/api/v1/auth', authRoutes);
