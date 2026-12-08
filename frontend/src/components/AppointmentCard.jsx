@@ -1,8 +1,8 @@
 const STATUS_COLORS = {
   booked: 'blue',
-  'checked-in': 'teal',
+  'checked-in': 'blue',
   'in-consultation': 'orange',
-  completed: 'green',
+  completed: 'blue',
   cancelled: 'grey'
 };
 

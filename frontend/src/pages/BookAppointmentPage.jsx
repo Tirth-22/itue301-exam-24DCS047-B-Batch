@@ -9,6 +9,8 @@ function BookAppointmentPage() {
   const { token } = useAuth();
   const [doctors, setDoctors] = useState([]);
   const [loadingDoctors, setLoadingDoctors] = useState(true);
+  const [doctorsError, setDoctorsError] = useState('');
+  const [doctorLoadAttempt, setDoctorLoadAttempt] = useState(0);
   const [form, setForm] = useState({ doctorId: '', date: '', timeSlot: '', visitType: 'in-person' });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -18,16 +20,19 @@ function BookAppointmentPage() {
     let active = true;
     apiRequest('/doctors')
       .then((result) => {
-        if (active) setDoctors(result.data);
+        if (active) {
+          setDoctors(result.data);
+          setDoctorsError('');
+        }
       })
       .catch((requestError) => {
-        if (active) setError(requestError.message);
+        if (active) setDoctorsError(requestError.message);
       })
       .finally(() => {
         if (active) setLoadingDoctors(false);
       });
     return () => { active = false; };
-  }, []);
+  }, [doctorLoadAttempt]);
 
   const selectedDoctor = useMemo(
     () => doctors.find((doctor) => doctor._id === form.doctorId),
@@ -68,6 +73,20 @@ function BookAppointmentPage() {
       </div>
       <div className="panel booking-panel">
         {loadingDoctors ? <p className="notice">Loading doctors…</p> : (
+          <div className="booking-content">
+          {doctorsError && (
+            <div className="doctor-load-error" role="alert">
+              <div><strong>We couldn’t load the doctor list.</strong><p>{doctorsError}. Check that the backend is running and try again.</p></div>
+              <button className="button button-outline" type="button" onClick={() => { setLoadingDoctors(true); setDoctorLoadAttempt((attempt) => attempt + 1); }}>Retry</button>
+            </div>
+          )}
+          {!doctorsError && doctors.length === 0 && (
+            <div className="empty-doctors" role="status">
+              <span className="empty-doctors-icon">✳</span>
+              <div><strong>No doctors are available yet.</strong><p>Make sure MongoDB is running and seed the clinic doctors with <code>npm run seed</code> from the backend folder.</p></div>
+              <button className="button button-outline" type="button" onClick={() => { setLoadingDoctors(true); setDoctorLoadAttempt((attempt) => attempt + 1); }}>Check again</button>
+            </div>
+          )}
           <form className="form-stack" onSubmit={submit}>
             <label>Choose a doctor
               <select name="doctorId" value={form.doctorId} onChange={updateField} required>
@@ -100,6 +119,7 @@ function BookAppointmentPage() {
               {submitting ? 'Booking…' : 'Confirm appointment'}
             </button>
           </form>
+          </div>
         )}
       </div>
     </section>

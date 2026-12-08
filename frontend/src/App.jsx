@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import NavBar from './components/NavBar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import BookAppointmentPage from './pages/BookAppointmentPage.jsx';
+import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import MyAppointmentsPage from './pages/MyAppointmentsPage.jsx';
 
@@ -14,7 +15,8 @@ function App() {
       <NavBar />
       <main className="page-shell">
         <Routes>
-          <Route path="/" element={<LoginPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route
             path="/book"
             element={

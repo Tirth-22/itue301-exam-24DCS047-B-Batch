@@ -26,7 +26,7 @@ function MyAppointmentsPage() {
       } catch (requestError) {
         if (requestError.status === 401) {
           logout();
-          navigate('/', { replace: true });
+          navigate('/login', { replace: true });
           return;
         }
         if (active) setError('Unable to load your appointments. Please try again.');
@@ -61,7 +61,7 @@ function MyAppointmentsPage() {
     } catch (requestError) {
       if (requestError.status === 401) {
         logout();
-        navigate('/', { replace: true });
+        navigate('/login', { replace: true });
         return;
       }
       setError(requestError.message);

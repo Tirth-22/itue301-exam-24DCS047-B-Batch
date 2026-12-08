@@ -44,6 +44,6 @@ describe('AppointmentCard', () => {
 
     expect(markup).not.toContain('VIDEO');
     expect(markup).not.toContain('>Cancel</button>');
-    expect(markup).toContain('status-green');
+    expect(markup).toContain('status-blue');
   });
 });
