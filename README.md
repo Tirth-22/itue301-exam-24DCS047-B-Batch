@@ -110,7 +110,3 @@ Interpretation: HIT responses averaged about 62% less elapsed time than MISS res
 ## Scaling analysis
 
 With three backend instances, each `node-cache` is private to one process, so instances can return stale or differently cached doctor data; use Redis or another shared cache with shared invalidation. An in-process `EventEmitter` only reaches listeners in the instance that handled the request, so publish reminders to a durable shared queue with worker consumers. A read-before-write slot check can race across instances; enforce a database-level unique constraint for active slots (the schema includes a partial unique index) and handle duplicate-key conflicts. Stateless app instances can then scale independently while shared infrastructure coordinates cache state, work, and booking consistency.
-
-## Submission evidence
-
-The requested PDF is `24DCS047_SetB_Report.pdf`. Capture genuine screenshots for the successful booking and duplicate-slot 409, lazy-loaded bundle and Slow 3G Network request, cache headers, reminder/request log order, and saved MongoDB appointment document. A browser screenshot of the appointment card and both filters is available in this chat; the remaining examination evidence should be captured from Postman, DevTools, the backend console, and Compass before submission.
